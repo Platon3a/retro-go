@@ -1,0 +1,21 @@
+name: Build PEL-PD01
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v4.4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Allow git directory
+        run: git config --global --add safe.directory "*"
+      - name: Build Retro-Go image
+        run: python3 rg_tool.py --target esp32-s3-devkit build-img
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: retro-go-pel-pd01
+          path: "**/*.img"
